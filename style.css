@@ -1,0 +1,84 @@
+:root {
+    --danger: #ff0000;
+    --neon: #00ff41;
+    --warning: #ffff00;
+    --bg: #050505;
+}
+
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); font-family: 'Courier New', monospace;
+    overflow: hidden; color: var(--neon);
+}
+
+#matrix-canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.3; }
+
+.scanlines {
+    position: fixed; top: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 4px; z-index: 100; pointer-events: none;
+}
+
+.main-frame {
+    display: flex; flex-direction: column; height: 100vh;
+    padding: 10px; border: 4px solid var(--danger); box-sizing: border-box;
+}
+
+.header {
+    background: var(--danger); color: #fff; padding: 8px;
+    text-align: center; font-weight: bold; font-size: 0.9rem;
+}
+
+#panic-msg {
+    display: none; background: #fff; color: red; text-align: center;
+    font-weight: bold; padding: 5px; font-size: 0.8rem; animation: blink 0.2s infinite;
+}
+
+#timer {
+    font-size: 3rem; text-align: center; color: #fff;
+    text-shadow: 0 0 20px red; margin: 5px 0;
+}
+
+.input-section {
+    background: rgba(255, 0, 0, 0.1); padding: 15px;
+    border: 1px solid #440000; margin-bottom: 10px; text-align: center;
+}
+
+.pin-field {
+    width: 80%; background: transparent; border: none;
+    border-bottom: 3px solid var(--neon); color: #fff;
+    font-size: 2.5rem; text-align: center; outline: none; letter-spacing: 10px;
+}
+
+.btn-decrypt {
+    width: 100%; padding: 15px; background: var(--danger);
+    color: #fff; border: none; font-weight: bold; margin-top: 10px; cursor: pointer;
+}
+
+#log-terminal {
+    flex-grow: 1; font-size: 0.7rem; overflow: hidden;
+    background: rgba(0,0,0,0.8); padding: 8px; border: 1px solid #222;
+}
+
+#log-terminal div:nth-child(5), #log-terminal div:nth-child(6) { color: #ff3131; font-weight: bold; }
+
+.threat-announcement {
+    padding: 10px; text-align: center; font-size: 0.75rem; color: #fff;
+}
+
+.admin-note { color: var(--warning); font-weight: bold; }
+.tebusan-text { color: red; font-weight: bold; font-size: 0.9rem; }
+
+/* PRANK UI */
+#prank-interface {
+    display: none; height: 100vh; width: 100vw; background: #fff;
+    flex-direction: column; justify-content: center; align-items: center; text-align: center;
+}
+
+.prank-container img { width: 80%; max-width: 400px; border: 5px solid #000; }
+.bounce-text { font-size: 2rem; color: #000; animation: bounce 0.5s infinite alternate; }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes bounce { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+.btn-reset { margin-top: 20px; padding: 15px 30px; background: #000; color: #fff; border: none; font-weight: bold; }

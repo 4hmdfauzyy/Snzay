@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SISTEM_TERKUNCI_DYRON_V1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+
+    <canvas id="matrix-canvas"></canvas>
+    <div class="scanlines"></div>
+
+    <div id="ransom-interface">
+        <div class="main-frame">
+            <div class="header" id="main-header">CRITICAL ERROR: SYSTEM HIJACKED</div>
+            
+            <div id="panic-msg">PERINGATAN: PROSES PENGHAPUSAN SALDO M-BANKING DIMULAI!</div>
+
+            <div id="timer">02:00:00</div>
+
+            <div class="input-section">
+                <input type="password" id="entry" class="pin-field" maxlength="3" placeholder="***">
+                <button class="btn-decrypt" onclick="validate()">INITIATE DECRYPTION</button>
+            </div>
+
+            <div id="log-terminal"></div>
+
+            <div class="threat-announcement">
+                <span class="admin-note">[!] DATA ANDA DALAM KENDALI KAMI [!]</span><br>
+                Foto, Video, Kontak, File Tersembunyi, serta data M-Banking & E-Wallet telah di-cover ke Server.<br>
+                <span class="tebusan-text">MINTA PIN KE ADMIN UNTUK PINNYA!</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="prank-interface">
+        <div class="prank-container">
+            <h1 class="bounce-text">CIAAA KENA PRANK! 😂</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueXF4eXJueGZueXF4eXJueGZueXF4eXJueGZueXF4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ju7l5y9osyymQ/giphy.gif">
+            <div class="prank-message">
+                <h2>ANDA TELAH TERTIPU!</h2>
+                <p>Tenang, data & saldo Anda aman. Ini cuma simulasi prank dari <b>Szay Mode V1</b>.</p>
+                <button onclick="location.reload()" class="btn-reset">KEMBALI KE KENYATAAN</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const codes = ["218", "171", "162", "932", "174", "917", "012", "381", "619", "161", "729", "715"];
+    let seconds = 2 * 3600;
+    let isPanic = false;
+
+    // DATA LOG
+    const logs = [
+        "[!] Menginisialisasi Dyron-X Protokol...",
+        "[!] Sinkronisasi 1.240 Kontak WhatsApp... OK",
+        "[!] Mendownload DCIM/Camera & Foto Pribadi... 100%",
+        "[!] Mengekstrak file tersembunyi (.vault)... OK",
+        "[!] Akses M-Banking & E-Wallet (DANA, OVO, GOPAY) Terdeteksi.",
+        "[!] Mirroring kredensial perbankan... OK",
+        "[!] STATUS: SELURUH DATA TELAH DI-COVER KE SERVER.",
+        "> MENUNGGU OTORISASI ADMIN <"
+    ];
+
+    let lIdx = 0;
+    function runLogs() {
+        if(lIdx < logs.length) {
+            let div = document.createElement('div');
+            div.innerHTML = "> " + logs[lIdx++];
+            document.getElementById('log-terminal').appendChild(div);
+            setTimeout(runLogs, 800);
+        }
+    }
+
+    // TIMER LOGIC
+    setInterval(() => {
+        let h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), s = seconds % 60;
+        document.getElementById('timer').innerText = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        
+        if (isPanic) {
+            seconds -= 10; // Waktu berkurang 10x lebih cepat saat panik
+        } else {
+            seconds--;
+        }
+
+        if(seconds <= 0) location.reload();
+    }, 1000);
+
+    // VALIDASI PIN
+    function validate() {
+        const input = document.getElementById('entry').value;
+        if(codes.includes(input)) {
+            document.getElementById('ransom-interface').style.display = 'none';
+            document.getElementById('prank-interface').style.display = 'flex';
+            document.body.style.background = "#fff";
+        } else {
+            isPanic = true;
+            document.getElementById('panic-msg').style.display = 'block';
+            alert("PIN SALAH! BURUAN MASUKKAN PIN ATAU SALDO M-BANKING DIKOSONGKAN!");
+            setTimeout(() => {
+                isPanic = false;
+                document.getElementById('panic-msg').style.display = 'none';
+            }, 10000);
+        }
+    }
+
+    // MATRIX BACKGROUND
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const columns = canvas.width / 15; const drops = Array(Math.floor(columns)).fill(1);
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f0"; ctx.font = "15px monospace";
+        drops.forEach((y, i) => {
+            ctx.fillText(Math.floor(Math.random()*2), i * 15, y * 15);
+            if (y * 15 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(drawMatrix, 33);
+    window.onload = runLogs;
+</script>
+</body>
+</html>
